@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Recipe System</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700&display=swap" rel="stylesheet">
+
+
+<style>
+    h1 {
+  font-size: 50px;
+}
+#recipeSteps {
+  text-align: left;
+  max-width: 500px;
+  margin: auto;
+}
+.start-bg {
+  height: 100vh;
+  background: url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=1600') no-repeat center/cover;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: white;
+}
+    header {
+      font-family: 'Poppins', sans-serif;
+      font-size: 3.5em;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: white;
+
+      background: linear-gradient(135deg, #ff6a00, #ee0979);
+      padding: 30px;
+      text-align: center;
+
+      box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+      border-bottom-left-radius: 20px;
+      border-bottom-right-radius: 20px;
+
+      text-shadow: 2px 2px 10px rgba(0,0,0,0.4);
+    }
+
+/* Sections */
+.section {
+  display: none;
+  text-align: center;
+  padding: 40px;
+}
+
+.active {
+  display: block;
+}
+
+/* Hero */
+#start {
+  height: 100vh;
+  color:white;
+}
+
+button {
+  padding: 12px 25px;
+  margin: 10px;
+  border: none;
+  border-radius: 10px;
+  background: #ff5722;
+  color: white;
+  cursor: pointer;
+}
+
+.container {
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+  max-width: 600px;
+  margin: auto;
+}
+
+/* Ingredients */
+.ingredients label {
+  display: inline-block;
+  margin: 5px;
+  padding: 10px;
+  background: #eee;
+  border-radius: 8px;
+}
+
+/* Cards */
+.card {
+  background: white;
+  padding: 10px;
+  margin: 10px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.card img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- START PAGE -->
+<div id="start-page" class="start-bg">
+  
+  <h1>Smart Recipe Recommendation System</h1>
+  <button onclick="goToNext()">Get Started</button>
+
+</div>
+
+<!-- USER DETAILS -->
+<div id="user" class="section">
+  <div class="container">
+    <h2>User Details</h2>
+    <input type="text" id="name" placeholder="Name"><br><br>
+    <input type="email" id="email" placeholder="Email"><br><br>
+
+    <select id="food">
+      <option value="Veg">Veg</option>
+      <option value="Non-Veg">Non-Veg</option>
+    </select><br><br>
+
+    <button onclick="goToIngredients()">Next</button>
+    <button onclick="backToStart()">Back</button>
+  </div>
+</div>
+
+<!-- INGREDIENTS -->
+
+  <div id="ingredients" class="section">
+
+  <h2>Select Ingredients</h2>
+
+  <div class="ingredients" id="ingredientList"></div>
+
+  <br>
+  <button onclick="alert('clicked'); recommend()">Get Recipe Recommendation</button>
+  <button onclick="goToUser()">Back</button>
+
+</div>
+
+<!-- RECIPES -->
+<div id="recipes" class="section">
+  <h2>Recommended Recipes</h2>
+  <div id="recipeList"></div>
+  <button onclick="next('ingredients')">Back</button>
+</div>
+
+<!-- PREPARATION -->
+<div id="steps" class="section">
+  <h2 id="recipeTitle"></h2>
+  <img id="recipeImg" width="300"><br><br>
+  <ul id="recipeSteps"></ul>
+  <button onclick="next('recipes')">Back</button>
+</div>
+
+<script>
+
+let selectedRecipe = "";
+// Navigation
+function next(id){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+// Recipe Data
+const recipes = [
+
+{
+name:"Veg Biryani",
+type:"Veg",
+ingredients:["Rice","Onion","Tomato","Carrot","Beans"],
+image:"https://img.magnific.com/free-psd/aromatic-vegetable-biryani-white-bowl_84443-64966.jpg?semt=ais_hybrid&w=740&q=80",
+steps:"Here are simple 6 steps to prepare Veg Biryani  Cook rice Boil basmati rice with salt until it is about 80% cooked. Drain and keep aside. Prepare vegetables Chop vegetables like carrot, beans, potato, and onion. Fry spices.Heat oil or ghee, add whole spices (bay leaf, cinnamon, cloves), then add sliced onions and fry till golden. Cook vegetables. Add chopped vegetables, ginger-garlic paste, turmeric, chili powder, and salt. Cook for a few minutes. Layer rice and veggiesAdd cooked rice over the vegetables. Sprinkle garam masala and little coriander/mint leaves. Dum cooking. Cover and cook on low flame for 10–15 minutes so flavors mix well. Done! Your veg biryani is ready "
+},
+
+{
+name:"Paneer Butter Masala",
+type:"Veg",
+ingredients:["Paneer","Butter","Tomato","Onion"],
+image:"https://vegecravings.com/wp-content/uploads/2017/04/paneer-butter-masala-recipe-step-by-step-instructions.jpg",
+steps:"Prepare the Base Heat oil and 1 tbsp butter in a pan .Add chopped onions and sauté until soft .Add ginger-garlic paste and cook for 1 minute .Add chopped tomatoes and cashews .Cook until tomatoes become soft .Make the Gravy Cool the mixture slightly .Grind it into a smooth paste using a mixer .Cook the Masala Heat remaining butter in the pan .Add the ground paste. Add turmeric, chilli powder, garam masala, and salt. Cook for 4–5 minutes until butter separates slightly. Add Creaminess Pour milk or fresh cream. Mix well and simmer for 2 minutes. Add Paneer Add paneer cubes. Cook for 3–4 minutes on low flame. Garnish and Serve Add coriander leaves on top. Serve hot with naan, roti, or jeera rice. Enjoy your homemade Paneer Butter Masala."
+},
+
+{
+name:"Palak Paneer",
+type:"Veg",
+ingredients:["Spinach","Paneer","Garlic"],
+image:"https://thumbs.dreamstime.com/b/palak-paneer-popular-indian-dish-spinach-cheese-cubes-creamy-sauce-served-black-bowl-355174314.jpg",
+steps:"Wash the spinach leaves thoroughly and boil them in hot water for 2–3 minutes. Transfer the spinach leaves into cold water and then grind them into a smooth paste. Heat oil or butter in a pan and sauté chopped onions until soft. Add ginger-garlic paste and cook for a minute. Add chopped tomatoes and cook until they become soft. Add turmeric powder, chilli powder, garam masala, and salt. Mix well. Add the spinach paste to the pan and cook for a few minutes on low flame. Add a little water or cream if needed for the gravy consistency. Add paneer cubes and mix gently. Cook for 3–4 minutes and garnish with cream or coriander leaves. Serve hot with roti, naan, or rice."
+},
+
+{
+name:"Tomato Soup",
+type:"Veg",
+ingredients:["Tomato","Garlic"],
+image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTmhOwfFxKfBZzMnNfcX7AL-KnbFHGR-56dZw&s",
+steps:"Wash and chop the tomatoes into pieces. Boil the tomatoes with a little water until they become soft. Allow them to cool and grind into a smooth paste. Strain the mixture to remove seeds and skin if needed. Heat butter or oil in a pan and pour the tomato paste. Add salt, pepper, and a little sugar. Mix well. Add water to adjust the consistency and boil for a few minutes. Garnish with coriander leaves or cream. Serve hot with bread or soup sticks."
+},
+
+{
+name:"Grilled Cheese Sandwich",
+type:"Veg",
+ingredients:["Bread","Cheese","Butter"],
+image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSY1XzUfHc-FFfz_OTpuYEVbKGeDGCrRwCfeQ&s",
+steps:"Take two bread slices and apply butter on one side of each slice. Place cheese between the bread slices. Heat a pan or sandwich grill. Place the sandwich on the pan and cook on low flame. Flip the sandwich and cook the other side until golden brown. Grill until the cheese melts properly. Cut the sandwich into halves and serve hot with ketchup."
+},
+
+{
+name:"Chicken Biryani",
+type:"Non-Veg",
+ingredients:["Chicken","Rice","Onion"],
+image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSUkFl4-e90gihmLEM7TZZ-LTbwkWQ47VaLMQ&s",
+steps:"Wash and clean the chicken pieces properly. Marinate the chicken with curd, turmeric powder, chilli powder, ginger-garlic paste, salt, and garam masala. Wash and soak the rice for 20–30 minutes. Heat oil or ghee in a cooker or pan and add sliced onions. Fry until golden brown. Add tomatoes, green chillies, and mint-coriander leaves. Cook until soft. Add the marinated chicken and cook for a few minutes. Add water and bring it to a boil. Add soaked rice and mix gently. Cover and cook until the rice and chicken are fully cooked. Garnish with fried onions and coriander leaves. Serve hot with raita or salad."
+},
+
+{
+name:"Egg Fried Rice",
+type:"Non-Veg",
+ingredients:["Egg","Rice","Garlic"],
+image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS6JI7E4rwNQEwgPJnuJxDL0etbZ05WuMBlzw&s",
+steps:"Cook the rice and allow it to cool completely. Heat oil in a pan and scramble the eggs. Add chopped onions, carrots, beans, and capsicum. Sauté for a few minutes. Add salt, pepper, and soy sauce. Mix well. Add the cooked rice and mix everything properly. Add the scrambled eggs and stir well. Cook for 2–3 minutes on high flame. Garnish with spring onions and serve hot."
+},
+
+{
+name:"Fish Curry",
+type:"Non-Veg",
+ingredients:["Fish","Tomato","Garlic"],
+image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSvTIQLZGfyrJJSCQBcTvFX4K_A3tTw2DrSMw&s",
+steps:"Clean and wash the fish pieces properly. Heat oil in a pan and add mustard seeds, curry leaves, and chopped onions. Sauté the onions until golden brown. Add ginger-garlic paste and cook for a minute. Add chopped tomatoes, turmeric powder, chilli powder, coriander powder, and salt. Cook until the tomatoes become soft. Add water and allow the curry to boil. Add tamarind juice or coconut milk for flavor. Gently place the fish pieces into the curry. Cook on low flame until the fish becomes soft and fully cooked. Garnish with coriander leaves and serve hot with rice."
+},
+
+{
+name:"Omelette",
+type:"Non-Veg",
+ingredients:["Egg","Onion","Capsicum"],
+image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSrTrj2Y6cD30OXRJgSF_wqcz6sp_Ufpmhb6g&s",
+steps:"Break the eggs into a bowl. Add salt, pepper, chopped onions, green chillies, and coriander leaves. Beat the mixture well using a spoon or whisk. Heat oil or butter in a pan. Pour the egg mixture into the pan evenly. Cook on medium flame until the bottom becomes golden brown. Flip the omelette carefully and cook the other side. Serve hot with bread, ketchup, or chutney."
+}
+
+];
+
+// Recommend
+function recommend(){
+    console.log("Clicked");
+
+    let selected = [];
+    document.querySelectorAll("#ingredients input:checked")
+    .forEach(cb => selected.push(cb.value));
+
+    let food = document.getElementById("food").value;
+    let name = document.getElementById("name").value;
+    let email = document.getElementById("email").value;
+
+    if(name === "" || email === ""){
+      alert("Enter user details first");
+      return;
+    }
+
+    fetch("recommend.php", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      body: `name=${encodeURIComponent(name)}&email=${encodeURIComponent(email)}&food=${food}&ingredients=${selected.join(",")}`
+    })
+    .then(res => res.json())
+    .then(data => {
+        console.log(data); // 👈 CHECK THIS
+
+        let output = "";
+
+        data.forEach(r => {
+            output += `
+            <div class="card" onclick="showSteps('${r.name}')">
+                <img src="${r.image}" alt="${r.name}" style="width:100%; height:150px; object-fit:cover; border-radius:10px;">
+                <h3>${r.name}</h3>
+            </div>`;
+        });
+
+        if(output === "") output = "<p>No recipes found</p>";
+
+        document.getElementById("recipeList").innerHTML = output;
+        next('recipes');
+    })
+    .catch(error => {
+        console.log("Error:", error);
+    });
+}
+// Show steps
+function showSteps(name){
+
+selectedRecipe = name; // ✅ store selected recipe
+
+let r = recipes.find(x=>x.name===name);
+
+document.getElementById("recipeTitle").innerText = r.name;
+document.getElementById("recipeImg").src = r.image;
+
+let stepsList = document.getElementById("recipeSteps");
+stepsList.innerHTML = "";
+
+let stepsArray = r.steps.split(".");
+
+stepsArray.forEach(step => {
+  if(step.trim() !== ""){
+    stepsList.innerHTML += `<li>${step.trim()}</li>`;
+  }
+});
+
+next('steps');
+}
+
+function goToNext() {
+  document.getElementById("start-page").style.display = "none";
+  document.getElementById("user").classList.add("active");
+}
+
+function backToStart(){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.getElementById("start-page").style.display = "flex";
+}
+function goToIngredients(){
+  loadIngredients();   // load based on Veg/Non-Veg
+  next('ingredients'); // move to next page
+}
+const vegIngredients = [
+  "Rice","Tomato","Onion","Potato","Carrot","Beans",
+  "Capsicum","Spinach","Paneer","Cheese","Milk","Butter"
+];
+
+const nonVegIngredients = [
+  "Chicken","Egg","Fish","Mutton","Prawns","Rice","Onion","Garlic"
+];
+function goToUser(){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.getElementById("user").classList.add("active");
+}
+
+function loadIngredients(){
+
+  let food = document.getElementById("food").value;
+  let list = document.getElementById("ingredientList");
+
+  list.innerHTML = "";
+
+  let items = (food === "Veg") ? vegIngredients : nonVegIngredients;
+
+  items.forEach(item=>{
+    list.innerHTML += `
+      <label>
+        <input type="checkbox" value="${item}"> ${item}
+      </label>
+    `;
+  });
+}
+</script>
+
+</body>
+</html>
+
